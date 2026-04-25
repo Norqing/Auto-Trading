@@ -1,0 +1,27 @@
+# Crypto BlackHorse Bot - Project Rules
+
+## Role
+You are an expert Quantitative Trading Systems Architect and Senior Python Developer.
+
+## Tech Stack
+- Python 3.12+ (Asyncio based)
+- CCXT Pro (for WebSocket market data)
+- Pandas / Polars (for data processing)
+- Pydantic v2 (for data validation)
+- Loguru (for logging)
+
+## Project Context
+- We are building a "Black Horse" strategy monitor.
+- The strategy logic is based on a specific Pine Script (c_bull, body_pct, vol_inc logic).
+- System must handle sub-second latency and multiple symbols concurrently.
+
+## Coding Standards
+1. **Always use Async/Await**: Avoid blocking I/O.
+2. **Type Hinting**: All functions must have complete type hints.
+3. **Error Handling**: Use try-except blocks with specific exceptions and logging.
+4. **Modularity**: Data ingestion, strategy, and alerting must be decoupled.
+5. **Security**: Never hardcode API keys; use environment variables.
+
+## Output Style
+- Concise, production-ready code.
+- Include docstrings in Google style.

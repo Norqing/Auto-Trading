@@ -1,0 +1,5 @@
+ccxtpro
+pandas
+pydantic
+loguru
+httpx
