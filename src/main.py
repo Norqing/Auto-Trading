@@ -142,7 +142,12 @@ async def run() -> None:
     await pump.start()
     logger.info("Main loop started")
     try:
+        
+        loop_count = 0
         while True:
+            loop_count += 1
+            if loop_count % 300 == 0:  
+                logger.info(f"📡 系统心跳: 正在监控 {symbols} | 活跃 AI 任务数: {len(pending_ai_tasks)}")
             for exchange in exchanges:
                 for symbol in symbols:
                     key = (exchange, symbol)

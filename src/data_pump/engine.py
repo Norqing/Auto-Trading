@@ -16,7 +16,7 @@ from loguru import logger
 
 SUPPORTED_TIMEFRAMES: tuple[str, ...] = ("1m", "5m")
 DEFAULT_HISTORY_LIMIT: int = 200
-DEFAULT_HEARTBEAT_TIMEOUT_SECONDS: int = 30
+DEFAULT_HEARTBEAT_TIMEOUT_SECONDS: int = 60
 DEFAULT_RECONNECT_DELAY_SECONDS: int = 3
 
 
@@ -274,6 +274,7 @@ class DataPump:
                     timeframe=key.timeframe,
                     limit=self._history_limit,
                 )
+                logger.debug(f"数据流入: {exchange.id} {key.symbol} {ohlcv[-1][4]}")
                 self._last_seen[key] = datetime.now(UTC)
                 self._buffers[key] = self._to_frame(ohlcv)
             except asyncio.CancelledError:
