@@ -124,7 +124,7 @@ async def on_ohlcv_update(
 
 async def run() -> None:
     """Run data pump loop and feed strategy instances."""
-    symbols = ["SOL/USDT", "ORDI/USDT"]
+    symbols = ["RIVER/USDT", "bluai/USDT"]
     exchanges = ["binance", "okx"]
     timeframe = "1m"
 
@@ -136,6 +136,7 @@ async def run() -> None:
     pending_ai_tasks: set[asyncio.Task[Any]] = set()
 
     for exchange in exchanges:
+        
         for symbol in symbols:
             strategies[(exchange, symbol)] = BlackHorseStrategy(symbol=symbol)
 
